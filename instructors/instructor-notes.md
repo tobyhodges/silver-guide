@@ -1,38 +1,43 @@
 ---
-title: "Instructor notes"
+title: Instructor notes
 ---
+
 ## Tips
+
 When instructing, repeat 3 times:
-- talk about the process 
+
+- talk about the process
 - show how it is done
 - instruct the participants to do it themselves
 
 Give clear indicators of when learners should be looking at the projector screen, the instructor, or their own laptop (or combination).
 
 ## Introduction
+
 After warm-up, go through the 3 ML examples:
 
-1. You are trying to understand how temperature affects the speed of embryo development in mice. After running an experiment where you record developmental milestones in mice at various temperatures, you run a linear regression on the results to see what the overall trend is. You use the regression results to predict how long certain developmental milestones will take at temperatures you’ve not tested.
-
-    *This is machine learning*
-    *There is a model, the linear regression, which is learning from instances and being used for prediction.*
-    *Even though a linear regression is simple, when used in this way it is machine learning*
+1. You are trying to understand how temperature affects the speed of embryo development in mice. After running an experiment where you record developmental milestones in mice at various temperatures, you run a linear regression on the results to see what the overall trend is. You use the regression results to predict how long certain developmental milestones will take at temperatures you've not tested.
+  
+  *This is machine learning*
+  *There is a model, the linear regression, which is learning from instances and being used for prediction.*
+  *Even though a linear regression is simple, when used in this way it is machine learning*
 
 2. You want to create a guide for which statistical test should be used in biological experiments. You hand-write a decision tree based on your own knowledge of statistical tests. You create an electronic version of the decision tree which takes in features of an experiment and outputs a recommended statistical test.
+  
+  *While this example contains a decision tree, which is used as a classifier, there is no learning from data.*
+  *The decision tree is instead being created by hand.*
+  *This is not machine learning.*
 
-    *While this example contains a decision tree, which is used as a classifier, there is no learning from data.*
-    *The decision tree is instead being created by hand.*
-    *This is not machine learning.*
-
-3. You are annoyed when your phone rings out loud, and decide to try to teach it to only use silent mode. Whenever it rings, you throw the phone at the floor. Eventually, it stops ringing. “It has learned. This is machine learning,” you think to yourself.
-
-    *This example appears to contain instances and change with experience, but lacks a model.*
-    *There is no way to apply anything to future data.*
-    *This is not machine learning.*
+3. You are annoyed when your phone rings out loud, and decide to try to teach it to only use silent mode. Whenever it rings, you throw the phone at the floor. Eventually, it stops ringing. "It has learned. This is machine learning," you think to yourself.
+  
+  *This example appears to contain instances and change with experience, but lacks a model.*
+  *There is no way to apply anything to future data.*
+  *This is not machine learning.*
 
 ## T cells
 
 ### Overall timing:
+
 - Introduce Data: ~3 Min
 - ML Workflow:
 - Preprocessing: 7 min
@@ -44,12 +49,14 @@ After warm-up, go through the 3 ML examples:
 ### Notes:
 
 #### Introduce Data:
-Pretty straightforward, just introduce the task and maybe note how we can see differences but it's difficult and time consuming. 
+
+Pretty straightforward, just introduce the task and maybe note how we can see differences but it's difficult and time consuming.
 Benefits of machine learning for this task: rapidly classify many new cells in real time on a microscopy to sort them.
 
 #### ML Workflow:
 
 #### Preprocessing:
+
 Here is where it might be good to actually open up the .csv file and show what it looks like raw.
 Make a note of data terminology here, things like class, sample, instance, etc.
 Talk about how the size and intensity features were made, how outliers have to be considered, and where in the software to note various stats like the features, number of samples, etc.
@@ -58,6 +65,7 @@ For the T cells, Cell Profiler was used for preprocessing to extract features.
 Some cell images were also removed because they were red blood cells, not T cells.
 
 #### Data splitting:
+
 Define and give a basic definition of the data split.
 Currently the lesson uses the analogy of a student cheating on a test.
 Validation set is like a practice test, okay to take it many times.
@@ -72,45 +80,45 @@ These notes are just guides to how to talk about each of the 3 scenarios. Feel n
 Make sure to do the polls for each scenario.
 
 1. We created a decision tree model to predict whether the compound would inhibit cell growth. We trained the model on the 48 available instances, and found that the decision tree was able to predict those instances with an accuracy of 0.96. Thus, the decision tree is high performing on this task.
+  
+  *This is the improper usage of data.*
+  *Clues that can lead us to this conclusion are that there is no mention of splitting the data between a training set and a testing set.*
+  *The only information that is provided is that the accuracy was on the same instances that the model was trained with.*
+  *What we need to look for is whether or not the result of the experiment tells us how the model would perform on new data we collect*
+  *The model already saw whether or not each of these compounds inhibits cell growth.*
+  *So the model already knows the answer to this problem for these 48 instances.*
+  *It's going to do better on these than it would on other instances that it hasn't seen the right answer to*
+  *This accuracy value is not representative of what would be gotten with new data.*
 
-    *This is the improper usage of data.*
-    *Clues that can lead us to this conclusion are that there is no mention of splitting the data between a training set and a testing set.*
-    *The only information that is provided is that the accuracy was on the same instances that the model was trained with.*
-    *What we need to look for is whether or not the result of the experiment tells us how the model would perform on new data we collect*
-    *The model already saw whether or not each of these compounds inhibits cell growth.* 
-    *So the model already knows the answer to this problem for these 48 instances.*
-    *It's going to do better on these than it would on other instances that it hasn't seen the right answer to*
-    *This accuracy value is not representative of what would be gotten with new data.*
-
-2. We trained 36 different models, each using a different combination of hyperparameters. We trained each model on 80% of the data, withholding 20% of the data to test each model. We present the highest performing model here to show the effectiveness of machine learning on this task. 
-
-    *In this example, we do see that there is a split between the training set and the testing set.*
-    *This is better than the last scenario, since a test set was used to test the model.* 
-    *However, the testing set was used to select the best of the 36 models instead of a validation set.*
-    *Thus, information from the testing set has __leaked__ into creating the model.*
-    *It could be that the best model just performs best on that particular test set, not in general.*
-    *The models performance is thus likely inflated.*
+2. We trained 36 different models, each using a different combination of hyperparameters. We trained each model on 80% of the data, withholding 20% of the data to test each model. We present the highest performing model here to show the effectiveness of machine learning on this task.
+  
+  *In this example, we do see that there is a split between the training set and the testing set.*
+  *This is better than the last scenario, since a test set was used to test the model.*
+  *However, the testing set was used to select the best of the 36 models instead of a validation set.*
+  *Thus, information from the testing set has **leaked** into creating the model.*
+  *It could be that the best model just performs best on that particular test set, not in general.*
+  *The models performance is thus likely inflated.*
 
 3. We split the data into training and testing sets of 80% and 20%, and further split the training set into a training and validation set. We trained 200 models on the training data, and chose the best-performing model based on performance on the validation set. After choosing and training the model, we found that the model had an accuracy of 0.93 on the testing set.
+  
+  *This example does not appear to have any data leakage.*
+  *The data was properly split into a training and validation set, and the best model was chosen without looking at the testing set.*
+  *Thus, we can trust that the performance on the testing set would represent performance on new data given to the model.*
 
-    *This example does not appear to have any data leakage.*
-    *The data was properly split into a training and validation set, and the best model was chosen without looking at the testing set.*
-    *Thus, we can trust that the performance on the testing set would represent performance on new data given to the model.*
-
-After the scenarios, if there is time talk about cross validation but if there is not just mention the figure as an additional resource. 
+After the scenarios, if there is time talk about cross validation but if there is not just mention the figure as an additional resource.
 
 #### Training
 
 This is mostly showing how the software works and some terminology.
 
-Mention how hyperparameters work and encourage participants to experiment with them. 
+Mention how hyperparameters work and encourage participants to experiment with them.
 
 If participants seem lively it might be nice to ask participants to post the highest accuracy they can get in the chat.
 Show difference between training and validation metrics.
 
-Be sure to show and explain the data plot and talk about what a decision boundary is. 
+Be sure to show and explain the data plot and talk about what a decision boundary is.
 
-Feel free to skip the poll here if it doesn't feel useful in the moment. 
+Feel free to skip the poll here if it doesn't feel useful in the moment.
 
 #### Test and predict
 
@@ -119,12 +127,13 @@ This is also the stage where we could predict on new unlabeled data if we had lo
 Show how to close and restart the software.
 
 ## Evaluating a model
+
 Explain confusion matrix, define each of the cells, introduce synonyms for these values and metrics.
 Describe how different evaluation metrics use and emphasize different parts of the confusion matrix.
 The metric should match the needs of the domains, which we explore with the scenarios.
 
 Split into breakout rooms of 3-4 participants.
-~5 minutes for scenario 1, ~8 minutes for scenario 2.
+\~5 minutes for scenario 1, ~8 minutes for scenario 2.
 Instructors rotate through breakout rooms.
 
 Scenario 1:
@@ -156,7 +165,7 @@ Identify where decision trees may be used implicitly or explicitly in the real w
 Define tree elements, leaves and root.
 Can draw a tree to show the correspondence.
 Use the image of the trained tree to show how they can operate with continuous or discrete features.
-Reintroduce the idea of hyperparameters as the settings of a classifier, explain the main decision tree hyperparameters (max_depth, min_samples_split, class_weights).
+Reintroduce the idea of hyperparameters as the settings of a classifier, explain the main decision tree hyperparameters (max\_depth, min\_samples\_split, class\_weights).
 Introduce overfitting and why an overfit model is not useful even though it performs very well on the training data, why are decision trees prone to overfitting if we don't limit the depth or sample size.
 
 After loading dataset and letting participants explore decision tree hyperparamters, explain some of the main conclusions.
@@ -177,31 +186,31 @@ Discuss the training and validation performance gap.
 
 ### Overfitting Continued
 
-__Only do this part if we are ahead of schedule.__
+**Only do this part if we are ahead of schedule.**
 
-This introduction is intended to motivate random forests and introduce some foundational ideas in learning theory. The goal of this is to make participants begin to consider _why_ a model succeeds, and how data scientists think about machine learning. 
+This introduction is intended to motivate random forests and introduce some foundational ideas in learning theory. The goal of this is to make participants begin to consider *why* a model succeeds, and how data scientists think about machine learning.
 
-First re-hash overfitting, pointing out the definitions of bias and variance. 
-    Emphasize: high bias -> simpler models less subject to change -> less overfitting, more training error
-    high variance -> more complex models more subject to change -> more overfitting, less training error
-
+First re-hash overfitting, pointing out the definitions of bias and variance.
+Emphasize: high bias -> simpler models less subject to change -> less overfitting, more training error
+high variance -> more complex models more subject to change -> more overfitting, less training error
 
 Now we're going to draw another plot to highlight the relationship between overfitting and the amount of training data
+
 <p align="center">
-<img width="900" src="{{ page.root }}/assets/randomForestsOverfitting.png">
+<img width="900" src="assets/randomForestsOverfitting.png">
 </p>
 
 `First draw the data plot on the left. `
 Imagine that it is a st of data for a drug response.
 Ask what looks right as a fit line, the straight line or curvy line?
-The straight line feels better, as those curves are making a lot of assumptions on the shape of the dose response based on only one data point. 
+The straight line feels better, as those curves are making a lot of assumptions on the shape of the dose response based on only one data point.
 
-`Now add data points so that the plot looks like the plots on the right.` 
+`Now add data points so that the plot looks like the plots on the right.`
 With additional data, we the curvy line looks more appropriate.
 `Write out the equation for the straight line, y=mx+b (high bias, low variance)`
 `Now write the beginnings of a high-order polynomial for the curvy line, y=ax^9+bx^7+... (low bias, high variance)`
 
-Explain how this shows that more data allows us to support more complex models, with a deeper connection to how many _parameters_ the model has. 
+Explain how this shows that more data allows us to support more complex models, with a deeper connection to how many *parameters* the model has.
 
 ### Random forest motivation
 
@@ -215,38 +224,39 @@ But what if we had a bunch of small training sets, created high-variance models,
 
 `Draw multiple curvy lines with different shapes on the plot`
 
-We could average out the error caused by variance across the models, while still maintaining the flexibility and low bias these models give us. 
+We could average out the error caused by variance across the models, while still maintaining the flexibility and low bias these models give us.
 
-This is the intuition behind random forests, where we use a many trees [a forest of trees]  which we setup to have high variance and use them together to choose a final classification. 
+This is the intuition behind random forests, where we use a many trees [a forest of trees]  which we setup to have high variance and use them together to choose a final classification.
 
 However, there is still a problem.
 How do we get enough data for all of these high-variance models?
 This is where the random in random forests comes in.
 
-We fake having more data by randomly sampling with replacement from the training data. 
-In order to further make sure that our curvy lines are different enough, we also only use a subset of all the features, also chosen randomly, for each tree. 
+We fake having more data by randomly sampling with replacement from the training data.
+In order to further make sure that our curvy lines are different enough, we also only use a subset of all the features, also chosen randomly, for each tree.
 
 ### Scenarios
 
 In the following scenarios, which classifier would you choose?
 
-You want to create a model to classify a protein’s subcellular localization (nucleus, mitochondria, plasma membrane, etc.). You have a labeled set of 15,000 human proteins with 237 features for each protein. These features were computationally derived from simulations using protein structure predicting software, and do not have any predefined meaning.
+You want to create a model to classify a protein's subcellular localization (nucleus, mitochondria, plasma membrane, etc.). You have a labeled set of 15,000 human proteins with 237 features for each protein. These features were computationally derived from simulations using protein structure predicting software, and do not have any predefined meaning.
 
 *In this scenario, we would probably want to use a random forest.*
 *There are a lot of features and data, which means that a random forest's increased complexity is a good thing here.*
 *The features are also not that interpretable, so we're not too concerned with being able to understand why the model is making certain decisions.*
 
-You want to create a model to predict whether or not a species’ conservation status (least concern, endangered, extinct, etc.) will be affected by climate change. You have a labeled dataset of 40 species, with 18 features for each species which have been curated by ecologists. These features include information such as the species’ average size, diet, taxonomic class, migratory pattern, and habitat. You are interested to see which features are most important for predicting a species’ fate.
+You want to create a model to predict whether or not a species' conservation status (least concern, endangered, extinct, etc.) will be affected by climate change. You have a labeled dataset of 40 species, with 18 features for each species which have been curated by ecologists. These features include information such as the species' average size, diet, taxonomic class, migratory pattern, and habitat. You are interested to see which features are most important for predicting a species' fate.
 
 *We have less data in this scenario, so a simpler model might be better.*
 *Decision trees are likely the right choice here, especially since we have a very informative, small set of features.*
 *We are also interested in being able to interpret the model, which decision trees excel at and random forests can struggle with.*
 
 ### Preparation for day 2
+
 Before ending day 1, ask participants to sign up for a paper to read and discuss on day 2.
 Pick papers from the Understanding Machine Learning Literature lesson based on their title
 Can add any papers the participants brought.
-Use https://padlet.com/ or a similar tool for participants to self-organize into papers so each paper has at least 2 participants.
+Use <https://padlet.com/> or a similar tool for participants to self-organize into papers so each paper has at least 2 participants.
 
 ## Logistic Regression, Artificial Neural Networks, and Linear Separability
 
@@ -278,9 +288,9 @@ Discuss why logistic regression cannot fit this multi-class dataset.
 ### Artificial neural networks in practice
 
 Make the connection to the term deep learning.
-We're not expected to be able to understand everything ion the robotic surgery arm example. 
-However, we can see that in a modern deep neural network the building blocks are still then same as the simpler models we've looked at. 
-We have additional layers which are performing complex tasks on the features of the data to create rich features the final classification layers can predict on. 
+We're not expected to be able to understand everything ion the robotic surgery arm example.
+However, we can see that in a modern deep neural network the building blocks are still then same as the simpler models we've looked at.
+We have additional layers which are performing complex tasks on the features of the data to create rich features the final classification layers can predict on.
 
 ### Classifier selection scenarios
 
@@ -347,4 +357,6 @@ Emphasize that the machine learning workflow in the ml4bio software is the same 
 If time permits, open the notebook in Binder to show how it can execute in a web browser and the major workflow steps.
 Launch the notebook in Binder before the workshop begins so that the image is prepared in advance and the notebook loads quickly.
 
-{% include links.md %}
+
+
+

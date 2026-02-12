@@ -1,6 +1,5 @@
 ---
-layout: reference
-title: "References"
+title: References
 ---
 
 ## Glossary and other resources
@@ -28,4 +27,6 @@ You can [run an example Jupyter notebook](https://mybinder.org/v2/gh/carpentries
 The notebook will load an executable Python environment in your web browser.
 After it loads, you can inspect the code and output or rerun it yourself.
 
-{% include links.md %}
+
+
+
